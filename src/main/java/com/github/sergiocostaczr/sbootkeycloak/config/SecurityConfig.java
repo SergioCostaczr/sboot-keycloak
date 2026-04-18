@@ -14,8 +14,12 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http){
         return http
                 .csrf(AbstractHttpConfigurer::disable)
-                .authorizeHttpRequests(auth->
-                        auth.anyRequest().authenticated())
+                .authorizeHttpRequests(auth->{
+                        auth.requestMatchers("/cursos/java").hasRole("visualizar-curso-java");
+                        auth.requestMatchers("/cursos/spring-boot").hasRole("visualizar-curso-springboot");
+                        auth.requestMatchers("/cursos/abertos").permitAll();
+                        auth.anyRequest().authenticated();
+                })
                 .oauth2ResourceServer(oauth2->
                         oauth2.jwt(Customizer.withDefaults()))
                 .build();
